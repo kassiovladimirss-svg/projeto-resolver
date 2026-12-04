@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TaskFlow - Organize sua rotina e acompanhe sua produtividade.">
+  <title>Organizador de tarefas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="TaskFlow início">
+        <span class="brand-mark">✓</span>
+        <span>Resolvedor de<span class="brand-light">Problemas</span></span>
+      </a>
+
+      <div class="sidebar-label">MENU PRINCIPAL</div>
+      <nav class="nav-menu" aria-label="Filtros de tarefas">
+        <button class="nav-item active" data-filter="all"><span>▦</span> Todas as tarefas <span class="nav-count" id="allCount">0</span></button>
+        <button class="nav-item" data-filter="pending"><span>◷</span> Pendentes <span class="nav-count" id="pendingCount">0</span></button>
+        <button class="nav-item" data-filter="completed"><span>✓</span> Concluídas <span class="nav-count" id="completedCount">0</span></button>
+      </nav>
+
+      <div class="sidebar-tip">
+        <div class="tip-icon">✦</div>
+        <strong>Um passo de cada vez.</strong>
+        <p>Pequenas tarefas concluídas constroem grandes resultados.</p>
+      </div>
+      <div class="sidebar-footer">Sua rotina, mais leve. ✨</div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="todayLabel">SEU ESPAÇO DE PRODUTIVIDADE</p>
+          <h1>Olá! Vamos organizar o dia?</h1>
+          <p class="subtitle">Planeje suas tarefas e acompanhe seu progresso.</p>
+        </div>
+        <div class="avatar" aria-label="Perfil">TF</div>
+      </header>
+
+      <section class="stats-grid" aria-label="Resumo das tarefas">
+        <article class="stat-card">
+          <div class="stat-top"><span>Total de tarefas</span><span class="stat-icon purple">▦</span></div>
+          <strong id="totalStat">0</strong>
+          <small>Tarefas cadastradas</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Pendentes</span><span class="stat-icon orange">◷</span></div>
+          <strong id="pendingStat">0</strong>
+          <small>Aguardando conclusão</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Concluídas</span><span class="stat-icon green">✓</span></div>
+          <strong id="completedStat">0</strong>
+          <small>Você conseguiu!</small>
+        </article>
+        <article class="stat-card progress-card">
+          <div class="stat-top"><span>Seu progresso</span><span class="stat-icon blue">↗</span></div>
+          <strong id="progressStat">0%</strong>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <small>Continue assim!</small>
+        </article>
+      </section>
+
+      <section class="task-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Minhas tarefas</h2>
+            <p>Confira o que precisa ser feito.</p>
+          </div>
+          <button class="primary-button" id="openModalBtn"><span>＋</span> Nova tarefa</button>
+        </div>
+
+        <div class="toolbar">
+          <label class="search-box">
+            <span>⌕</span>
+            <input id="searchInput" type="search" placeholder="Buscar tarefa..." aria-label="Buscar tarefa">
+          </label>
+          <label class="sort-box">
+            <span>Ordenar:</span>
+            <select id="sortSelect" aria-label="Ordenar tarefas">
+              <option value="created">Mais recentes</option>
+              <option value="due">Data de entrega</option>
+              <option value="priority">Prioridade</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="task-list" id="taskList" aria-live="polite"></div>
+        <div class="empty-state" id="emptyState">
+          <div class="empty-illustration">✓</div>
+          <h3>Nenhuma tarefa por aqui</h3>
+          <p>Adicione uma tarefa ou altere os filtros para visualizar sua lista.</p>
+          <button class="text-button" id="emptyAddBtn">＋ Criar primeira tarefa</button>
+        </div>
+      </section>
+      <footer class="page-footer">Feito para ajudar você a fazer acontecer. <span>TaskFlow © 2026</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="taskModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <form class="modal" id="taskForm">
+      <div class="modal-heading">
+        <div><p class="eyebrow">ORGANIZE SUA ROTINA</p><h2 id="modalTitle">Nova tarefa</h2></div>
+        <button type="button" class="close-button" id="closeModalBtn" aria-label="Fechar">×</button>
+      </div>
+      <label class="field-label" for="taskTitle">Nome da tarefa *</label>
+      <input class="field-input" id="taskTitle" name="title" maxlength="90" placeholder="Ex.: Finalizar apresentação" required>
+      <label class="field-label" for="taskDescription">Descrição (opcional)</label>
+      <textarea class="field-input textarea" id="taskDescription" name="description" rows="3" maxlength="240" placeholder="Adicione alguns detalhes..."></textarea>
+      <div class="form-row">
+        <div>
+          <label class="field-label" for="taskDate">Data de entrega</label>
+          <input class="field-input" id="taskDate" name="date" type="date">
+        </div>
+        <div>
+          <label class="field-label" for="taskPriority">Prioridade</label>
+          <select class="field-input" id="taskPriority" name="priority">
+            <option value="low">Baixa</option>
+            <option value="medium" selected>Média</option>
+            <option value="high">Alta</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="secondary-button" id="cancelBtn">Cancelar</button>
+        <button type="submit" class="primary-button" id="saveBtn">Salvar tarefa</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
